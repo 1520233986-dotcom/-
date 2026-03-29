@@ -1,0 +1,115 @@
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+body {
+    margin: 0; padding: 0;
+    font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    background: linear-gradient(135deg, #fff5f5 0%, #ffe0e0 100%);
+    height: 100vh; overflow: hidden;
+}
+
+/* 背景流动光圈装饰 */
+.bg-circles { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; }
+.circle {
+    position: absolute; border-radius: 50%;
+    background: rgba(255, 182, 193, 0.4);
+    filter: blur(40px); animation: move 10s infinite alternate;
+}
+.circle:nth-child(1) { width: 200px; height: 200px; top: 10%; left: -50px; }
+.circle:nth-child(2) { width: 250px; height: 250px; bottom: 10%; right: -50px; background: rgba(255, 192, 203, 0.5); }
+.circle:nth-child(3) { width: 150px; height: 150px; top: 40%; left: 30%; background: rgba(255, 228, 225, 0.6); }
+
+@keyframes move { from { transform: translate(0, 0); } to { transform: translate(30px, 50px); } }
+
+.container { width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+.main-title { color: #ff4d4d; font-size: 28px; text-shadow: 1px 1px 2px rgba(0,0,0,0.05); }
+
+/* 盲盒美化 */
+.grid-boxes { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; max-width: 320px; }
+.box {
+    width: 90px; height: 90px; background: rgba(255, 255, 255, 0.8);
+    border: 2px solid #ffccd2; border-radius: 20px; font-size: 45px;
+    display: flex; justify-content: center; align-items: center;
+    box-shadow: 0 8px 15px rgba(255, 182, 193, 0.2); transition: 0.3s;
+}
+.box.opened { background: #f0f0f0; border-color: #ddd; transform: scale(0.95); opacity: 0.7; }
+
+/* 弹窗美化 - 毛玻璃效果 */
+.modal { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.5); display: flex; justify-content: center; align-items: center; z-index: 100; backdrop-filter: blur(4px); }
+.modal-content {
+    background: rgba(255, 255, 255, 0.95); width: 85%; max-width: 320px; padding: 25px; border-radius: 25px;
+    text-align: center; border: 1px solid rgba(255,255,255,0.3); box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+/* 照片展示优化：自适应手机屏幕且完整显示，绝对不裁剪 */
+.photo-display {
+    width: 100%;
+    /* 高度不再写死，最大占据手机屏幕高度的50%，防止图片太长弹窗撑爆 */
+    max-height: 50vh;
+    /* 核心魔法：保持原比例缩放，哪怕两边留白也要保证整张图完整 */
+    object-fit: contain;
+    border-radius: 10px;
+    margin: 15px 0;
+}
+.pink-text { color: #ff6b6b; margin-top: 0; }
+input[type="text"] {
+    width: 100%; padding: 12px; margin: 15px 0; border: 2px solid #ffccd2;
+    border-radius: 12px; outline: none; text-align: center; font-size: 16px; background: #fffafb;
+}
+
+/* ---------------- 按钮美化专区 ---------------- */
+
+/* 所有按钮的基础手感与统一样式 */
+.btn {
+    background: linear-gradient(to right, #ff7e5f, #feb47b); /* 默认主按钮颜色 */
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 25px;
+    font-size: 15px;
+    font-weight: bold;
+    width: 100%;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(255, 126, 95, 0.3); /* 默认发光阴影 */
+    transition: all 0.2s ease; /* 让动画过渡更加平滑 */
+}
+
+/* 核心：按下按钮时的微缩回弹效果，手感极佳 */
+.btn:active {
+    transform: scale(0.92);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* 按钮组布局：让两个按钮并排，增加呼吸感 */
+.btn-group {
+    display: flex;
+    gap: 15px; /* 两个按钮之间的间距拉开 */
+    margin-top: 15px;
+}
+
+/* “下一张”按钮（主）：温柔的水蜜桃粉渐变 */
+.btn-next {
+    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+    color: #d43f8d; /* 深粉色字体，质感更好 */
+    box-shadow: 0 4px 12px rgba(255, 154, 158, 0.4);
+}
+
+/* “退出”按钮（次）：清爽的白底粉边（幽灵按钮风格） */
+.btn-close {
+    background: #ffffff;
+    color: #ff6b6b;
+    border: 2px solid #ffccd2;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
+}
+
+/* 终极界面 */
+#final-love { background: linear-gradient(to bottom, #ff758c 0%, #ff7eb3 100%); z-index: 200; position: fixed; top: 0; left: 0; width: 100%; height: 100%; }
+.love-text { font-size: 32px; color: white; animation: heartBeat 1.2s infinite; }
+@keyframes heartBeat { 0% {transform: scale(1);} 50% {transform: scale(1.05);} 100% {transform: scale(1);} }
+
+.floating-heart {
+    position: fixed; bottom: -50px; font-size: 24px; z-index: 150;
+    animation: floatUp 4s linear forwards;
+}
+@keyframes floatUp { 0% { transform: translateY(0) rotate(0deg); opacity: 1; } 100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; } }
+
+.hidden { display: none !important; }
+.fullscreen-flex { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }

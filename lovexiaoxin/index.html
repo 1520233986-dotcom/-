@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>小昕的专属惊喜</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg-circles">
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+</div>
+
+<div id="main-screen" class="container">
+    <h1 class="main-title">✨ 惊喜盲盒 ✨</h1>
+    <p class="subtitle">点击下方礼盒，抽走属于小昕的奖励</p>
+    <div class="grid-boxes">
+        <div class="box" onclick="openBox(this, 0)">🎁</div>
+        <div class="box" onclick="openBox(this, 1)">🎁</div>
+        <div class="box" onclick="openBox(this, 2)">🎁</div>
+        <div class="box" onclick="openBox(this, 3)">🎁</div>
+        <div class="box" onclick="openBox(this, 4)">🎁</div>
+    </div>
+</div>
+
+<div id="modal-letter" class="modal hidden">
+    <div class="modal-content">
+        <h2 class="pink-text">✉️ 一封信</h2>
+        <div class="letter-text">
+            <p>To 小昕：</p>
+            <p>好期待清明节和你去广东玩！这几天我们要吃好吃的，看好看的，一直开开心心。</p>
+            <p>希望这个小网页能给你带来一点点小惊喜，嘿嘿。</p>
+        </div>
+        <button class="btn" onclick="closeModal('modal-letter')">收下啦</button>
+    </div>
+</div>
+
+<div id="modal-photos" class="modal hidden">
+    <div class="modal-content">
+        <h2 class="pink-text">📷 我们</h2>
+        <img id="carousel-img" src="images/1.jpg" alt="加载中..." class="photo-display">
+        <div class="btn-group">
+            <button class="btn btn-next" onclick="nextPhoto()">✨ 下一张</button>
+            <button class="btn btn-close" onclick="closeModal('modal-photos')">✖️ 退出</button>
+        </div>
+    </div>
+</div>
+
+<div id="modal-pay50" class="modal hidden">
+    <div class="modal-content">
+        <h2 class="pink-text">✨ 隐藏关卡</h2>
+        <p>系统被傲娇精灵拦截！</p>
+        <p style="font-size: 14px; color: #666; margin-bottom: 15px;">
+            必须大声且真诚地夸小杰一句，才能获得解锁密码继续抽奖哦~
+        </p>
+        <input type="text" id="pwd-pay50" placeholder="夸完找小杰要解锁码"
+               inputmode="url" oninput="this.value=this.value.replace(/[^a-zA-Z0-9]/g,'')">
+        <button class="btn" onclick="checkPwd50()">我夸完啦，解锁！</button>
+    </div>
+</div>
+
+<div id="modal-win100" class="modal hidden">
+    <div class="modal-content">
+        <h2 class="pink-text">💸 运气超好！</h2>
+        <p>恭喜获得 100 元现金大奖！</p>
+        <p>找小杰认领，请截图存证哦~</p>
+        <button class="btn" onclick="closeModal('modal-win100')">太棒了</button>
+    </div>
+</div>
+
+<div id="modal-kiss" class="modal hidden">
+    <div class="modal-content">
+        <h2 class="pink-text">💋 终极挑战</h2>
+        <p>亲亲小杰，换取最终通关码！</p>
+        <input type="text" id="pwd-kiss" placeholder="请输入英文或数字密码"
+               inputmode="url" oninput="this.value=this.value.replace(/[^a-zA-Z0-9]/g,'')">
+        <button class="btn" onclick="checkPwdKiss()">验证</button>
+    </div>
+</div>
+
+<div id="final-love" class="hidden fullscreen-flex">
+    <div class="final-content">
+        <h1 class="love-text">我永远爱你宝宝 ❤️</h1>
+        <p class="love-subtext">截好图，凭此图可让小杰满足你任何要求一次！</p>
+        <button class="btn" style="width: auto; padding: 10px 40px;" onclick="closeFinalLove()">珍藏并继续</button>
+    </div>
+</div>
+
+<div id="end-screen" class="hidden fullscreen-flex">
+    <h2 style="color: #ff4d4d;">🎉 敬请期待下一关 🎉</h2>
+</div>
+
+<div id="heart-container"></div>
+<script src="script.js"></script>
+</body>
+</html>
